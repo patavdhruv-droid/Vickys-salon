@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette tokens from Stitch design system */
+  --color-alabaster: #F9F8F6;
+  --color-charcoal-ink: #1A1A1A;
+  --color-taupe-muted: #6E6A63;
+  --color-champagne: #C5A880;
+  --color-footer-dark: #141414;
+
+  --color-primary: #C5A880;
+  --color-on-primary: #1A1A1A;
+  --color-primary-container: #EFE8DC;
+  --color-on-primary-container: #1A1A1A;
+
+  --color-secondary: #1A1A1A;
+  --color-on-secondary: #F9F8F6;
+
+  --color-surface: #F9F8F6;
+  --color-surface-container-low: #F2EFEA;
+  --color-surface-container: #EAE5DD;
+  --color-surface-container-high: #E0DAD0;
+
+  --color-on-surface: #1A1A1A;
+  --color-on-surface-variant: #6E6A63;
+
+  --color-outline: #B8B2A8;
+  --color-outline-variant: #DDD8CF;
+
+  --color-dark-footer: #141414;
+  --color-on-dark-footer: #F9F8F6;
+  --color-on-dark-footer-muted: #A6A096;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+@layer base {
+  html {
+    background-color: #F9F8F6;
+    color: #1A1A1A;
+    font-family: var(--font-body);
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #C5A880;
+    outline-offset: 2px;
+  }
+}
+
+/* Shiny Reflective Champagne-Gold Typography */
+@keyframes gold-shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shiny-gold-type {
+  color: #6E542B;
+  background: linear-gradient(
+    115deg,
+    #6E542B 0%,
+    #A8864E 22%,
+    #E7CFA0 38%,
+    #FFF6DF 46%,
+    #D4B47A 54%,
+    #8C6D3B 75%,
+    #6E542B 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gold-shine 5.5s linear infinite;
+}
+
+/* Infinite Editorial Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+  transform: translate3d(0, 0, 0);
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle Floating & Breathing Elements */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-slow 6.5s ease-in-out 1.4s infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* Hide horizontal scrollbar for mobile tab & thumbnail rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Soft GPU-composited shimmer while images load */
+@keyframes shimmer-slide {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.image-shimmer {
+  background-color: #EFECE6;
+  overflow: hidden;
+}
+
+.image-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(249, 248, 246, 0.65) 50%,
+    transparent 100%
+  );
+  animation: shimmer-slide 1.35s ease-in-out infinite;
+}
+
+/* Smooth Editorial Entrance & Crossfade */
+@keyframes editorial-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-enter {
+  animation: editorial-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes image-fade-scale {
+  from {
+    opacity: 0.2;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-image-fade {
+  animation: image-fade-scale 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes progress-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-sweep {
+  transform-origin: left center;
+  animation: progress-sweep 5.2s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-gold-type,
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-spin-slow,
+  .animate-pulse-ring,
+  .animate-editorial-enter,
+  .animate-image-fade,
+  .animate-progress-sweep,
+  .image-shimmer::after {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

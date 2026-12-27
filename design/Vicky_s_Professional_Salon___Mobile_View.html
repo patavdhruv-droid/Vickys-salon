@@ -1,0 +1,976 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vicky&#39;s Professional Salon — Mobile Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="32e6841af643e97d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F9F8F6',
+        'charcoal-ink': '#1A1A1A',
+        'taupe-muted': '#6E6A63',
+        'champagne': '#C5A880',
+        'footer-dark': '#141414',
+        'primary': '#C5A880',
+        'on-primary': '#1A1A1A',
+        'primary-container': '#EFE8DC',
+        'on-primary-container': '#1A1A1A',
+        'secondary': '#1A1A1A',
+        'on-secondary': '#F9F8F6',
+        'surface': '#F9F8F6',
+        'surface-container-low': '#F2EFEA',
+        'surface-container': '#EAE5DD',
+        'surface-container-high': '#E0DAD0',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#6E6A63',
+        'outline': '#B8B2A8',
+        'outline-variant': '#DDD8CF',
+        'dark-footer': '#141414',
+        'on-dark-footer': '#F9F8F6',
+        'on-dark-footer-muted': '#A6A096',
+        'mono': '#6E6A63',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '56px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Plus Jakarta Sans"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['84px', { lineHeight: '88px', letterSpacing: '-1.6px', fontWeight: '500' }],
+        'display-hero-mobile': ['44px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Hide horizontal scrollbar for mobile pill & thumbnail rails */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Shiny Reflective Champagne-Gold Typography */
+    @keyframes gold-shine {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .shiny-gold-type {
+      color: #5E4520;
+      background: linear-gradient(
+        115deg,
+        #543D1B 0%,
+        #78592A 25%,
+        #9E7A40 42%,
+        #B58E4E 50%,
+        #78592A 68%,
+        #543D1B 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gold-shine 4.8s linear infinite;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7)) drop-shadow(0 6px 14px rgba(197, 168, 128, 0.25));
+    }
+
+    /* Infinite Editorial Marquee */
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 24s linear infinite;
+    }
+
+    /* Gentle Floating & Breathing Elements */
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float-slow {
+      animation: float-slow 5s ease-in-out infinite;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 24s linear infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulse-ring 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col pb-20">
+
+  <!-- Compact Sticky Mobile Top Bar -->
+  <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+    <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <a href="#hero" class="flex flex-col leading-none shrink-0" aria-label="Vicky&#39;s Professional Salon Home">
+        <span class="font-headline text-title-lg tracking-wide text-on-surface" data-design-text-token="title-lg">VICKY&#39;S</span>
+        <span class="font-body text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">Professional Salon</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <a href="#book" class="inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary font-body font-medium">
+          <span class="text-label-sm uppercase" data-design-text-token="label-sm">Book</span>
+        </a>
+        <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" class="w-10 h-10 rounded-full border border-outline-variant bg-surface-container-low text-on-surface flex items-center justify-center">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Mobile Drawer Menu -->
+    <nav id="mobile-drawer" class="hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-md" aria-label="Mobile Navigation">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="#services" class="mobile-nav-link py-2 border-b border-outline-variant font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Services &amp; Pricing</a>
+        <a href="#stylists" class="mobile-nav-link py-2 border-b border-outline-variant font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Master Stylist</a>
+        <a href="#gallery" class="mobile-nav-link py-2 border-b border-outline-variant font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Client Lookbook</a>
+        <a href="#book" class="mobile-nav-link py-2 font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Request a Booking</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- Mobile-First Vertical Hero -->
+    <section id="hero" class="border-b border-outline-variant px-gutter-md pt-gutter-lg pb-gutter-xl">
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Shiny Reflective Brand Lockup -->
+        <div class="font-headline text-headline-lg-mobile uppercase tracking-wider leading-none shiny-gold-type" data-design-text-token="display-lg">
+          Vicky&#39;s Professionals
+        </div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <svg class="w-3.5 h-3.5 text-primary animate-spin-slow shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path>
+          </svg>
+          <p class="font-body text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">
+            Bhusawal • Unisex Atelier
+          </p>
+        </div>
+
+        <h1 class="font-headline text-display-hero-mobile text-on-surface text-balance" data-design-text-token="display-hero">
+          Sculpted Craft,<br><span class="italic font-normal">Quietly Refined Style.</span>
+        </h1>
+
+        <!-- Full-Width Mobile Portrait Card -->
+        <div class="relative mt-gutter-xs">
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-md bg-surface-container-low border border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkxABc00meN_U5sOtJlNPnNM83crXvk5luscya9c8clI6pIF5ItT9i4UZKG_tXVqfQX_A86AmLC8B4C56HGGQMTmH3PWCEoOMTrKIpzJ67-4nb6D22O8x0cvzXnxXZkxCzZ7iQ5RfrqAqjZFlTXkohCmbD6P90eW0bm16eFMXH0xGMriUuuDf7s4SaTCFRI1h7tJpMeC9YAKHlTVxtUcjy6QTOOPTWa9TQ_s5YmvZcPGUNT398CCq4agTpi9581Op-CQ" alt="Vicky Bhai styling an Indian client&#39;s hair in an upscale alabaster and dark fluted-wood salon" class="w-full h-full object-cover object-center" data-stitch-original-src="484bb230842270ff===../../images/hero_vicky_indian_client.jpg">
+          </div>
+
+          <!-- Top-Right Google Rating Pill -->
+          <div class="animate-float-slow absolute top-3 right-3 bg-surface/90 backdrop-blur-md border border-outline-variant rounded-full px-3 py-1.5 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span class="font-body text-label-sm uppercase text-on-surface tabular-nums" data-design-text-token="label-sm">4.7 ★ Bhusawal</span>
+          </div>
+
+          <!-- Bottom-Left Live Studio Pill -->
+          <div class="absolute bottom-3 left-3 right-3 bg-surface/90 backdrop-blur-md border border-outline-variant rounded-full px-3 py-2 flex items-center gap-gutter-sm">
+            <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+              <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-primary"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+            </span>
+            <span class="font-body text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Live Studio • Ask for Vicky Bhai</span>
+          </div>
+        </div>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty pt-gutter-xs" data-design-text-token="body-md">
+          Unhurried precision haircuts, dimensional color, and restorative grooming rituals tailored to your natural form—led by Vicky Bhai.
+        </p>
+
+        <!-- Stacked Full-Width Thumb CTAs -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <a href="#book" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3.5 rounded-full bg-primary text-on-primary font-body font-medium">
+            <span class="text-label-lg" data-design-text-token="label-lg">Book Appointment</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-lg py-3.5 rounded-full bg-surface border border-outline text-on-surface font-body font-medium">
+            <span class="text-label-lg" data-design-text-token="label-lg">View Service Menu</span>
+          </a>
+        </div>
+
+        <!-- Compact Proof Bar -->
+        <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span class="font-body text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">4.7</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">(436+)</span>
+          </div>
+          <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Tue–Sun • 9:30 AM–10 PM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Animated Editorial Marquee Strip -->
+    <div class="border-b border-outline-variant bg-surface-container-low py-3 overflow-hidden select-none" aria-hidden="true">
+      <div class="animate-marquee flex items-center gap-gutter-lg text-on-surface-variant">
+        <div class="flex items-center gap-gutter-lg shrink-0">
+          <span class="font-body text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Precision Haircuts</span>
+          <span class="text-primary">♦</span>
+          <span class="font-body text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Balayage &amp; Color</span>
+          <span class="text-primary">♦</span>
+          <span class="font-body text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Beard Architecture</span>
+          <span class="text-primary">♦</span>
+          <span class="font-body text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Zero-Wait WhatsApp</span>
+          <span class="text-primary">♦</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg shrink-0">
+          <span class="font-body text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Precision Haircuts</span>
+          <span class="text-primary">♦</span>
+          <span class="font-body text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Balayage &amp; Color</span>
+          <span class="text-primary">♦</span>
+          <span class="font-body text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Beard Architecture</span>
+          <span class="text-primary">♦</span>
+          <span class="font-body text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">Zero-Wait WhatsApp</span>
+          <span class="text-primary">♦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Service Menu: Horizontal Scrollable Pill Strip + Compact Rows -->
+    <section id="services" class="py-section-sm border-b border-outline-variant">
+      <div class="px-gutter-md">
+        <p class="font-body text-label-sm uppercase text-on-surface-variant mb-1" data-design-text-token="label-sm">Curated Atelier Menu</p>
+        <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg">
+          Services &amp; Pricing
+        </h2>
+        <p class="font-body text-body-md text-on-surface-variant mt-1 mb-gutter-md text-pretty" data-design-text-token="body-md">
+          Includes personal consultation, botanical wash, and styling finish.
+        </p>
+      </div>
+
+      <!-- Horizontal Scrollable Category Pills -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar px-gutter-md pb-gutter-md border-b border-outline-variant mb-gutter-md" role="tablist" aria-label="Service Categories">
+        <button type="button" role="tab" aria-selected="true" data-tab="haircuts" class="service-tab shrink-0 px-gutter-md py-2 rounded-full bg-secondary text-on-secondary text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Haircuts &amp; Styling</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="color" class="service-tab shrink-0 px-gutter-md py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Color &amp; Balayage</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="grooming" class="service-tab shrink-0 px-gutter-md py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Grooming &amp; Beard</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="rituals" class="service-tab shrink-0 px-gutter-md py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Scalp &amp; Rituals</span>
+        </button>
+      </div>
+
+      <div class="px-gutter-md">
+        <!-- Panel 1: Haircuts & Styling -->
+        <div id="tab-haircuts" class="service-panel flex flex-col gap-gutter-md">
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Signature Haircut by Vicky Bhai</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹250</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Tailored scissor &amp; clipper architecture mapped to your bone structure.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Precision Skin Fade</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹350</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Seamless zero-fade transition with textured top styling.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Women&#39;s Layered Cut &amp; Blowout</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹599</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Movement-rich layers finished with a voluminous round-brush blowout.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Keratin &amp; Silk Smoothing</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹2,499</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Frizz-taming amino keratin infusion for mirror-like shine.</p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Color & Balayage -->
+        <div id="tab-color" class="service-panel hidden flex flex-col gap-gutter-md">
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Dimensional Balayage</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹3,200</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Hand-painted sun-lit ribbons with ammonia-free gloss toner.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Global Hair Color</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹1,499</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Rich, even root-to-tip coverage with bond-protecting serum.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Men&#39;s Crown Highlights</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹899</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Subtle espresso and caramel tones to accentuate textured cuts.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Root Touch-Up &amp; Gloss</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹799</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Seamless grey blending and restorative shine treatment.</p>
+          </div>
+        </div>
+
+        <!-- Panel 3: Grooming & Beard -->
+        <div id="tab-grooming" class="service-panel hidden flex flex-col gap-gutter-md">
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Beard Sculpting &amp; Line-Up</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹150</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Straight-razor cheek &amp; neck definition with cedarwood beard balm.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Royal Hot-Towel Shave</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹200</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Eucalyptus steam towel, sandalwood lather, and cooling alum finish.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Cut &amp; Beard Atelier Combo</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹350</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Complete hair architecture paired with bespoke beard sculpting.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Groom Makeover Package</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹1,999</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Signature cut, beard sculpt, gold facial, D-tan &amp; event styling.</p>
+          </div>
+        </div>
+
+        <!-- Panel 4: Scalp & Skin Rituals -->
+        <div id="tab-rituals" class="service-panel hidden flex flex-col gap-gutter-md">
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Botanical Hair Spa</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹699</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Deep moisture mask, ultrasonic mist, and 20-minute acupressure massage.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Activated Charcoal Cleanup</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹499</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Pore-refining bamboo charcoal detox and soothing aloe hydration.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Radiance Gold Facial</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹1,199</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Lymphatic sculpting massage with 24K botanical glow serum.</p>
+          </div>
+          <div class="pb-gutter-md border-b border-outline-variant">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">De-Tan &amp; Brightening Therapy</h3>
+              <span class="font-body text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">₹399</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">Gentle lactic &amp; botanical pack to restore even, rested tone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Studio & Master Stylist -->
+    <section id="about" class="py-section-sm bg-surface-container-low border-b border-outline-variant px-gutter-md">
+      <div id="stylists" class="flex flex-col gap-gutter-lg">
+        <div>
+          <p class="font-body text-label-sm uppercase text-on-surface-variant mb-1" data-design-text-token="label-sm">The Studio &amp; Master Stylist</p>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg">
+            Precision Craft by Vicky Bhai
+          </h2>
+        </div>
+
+        <div class="aspect-[4/5] w-full overflow-hidden rounded-md border border-outline-variant bg-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiK-f76gAyTzTMnzSuIG-mw2uatKYjjz4VuVayKr1jJovwDSYYxJHij9ul8CyPvP1BeMR15LxVFMr7buekB5MwZRNO7PEzthb82_XCsYH0IBZ7KMuRWCyvU52y6MYGlcdkFudKhOnwNgPFrGRnvVnIatjnuO1Rd2uUlqIT02WjW30udVfXWlO_XJDIKDirHEmMgOjCD5WRJeHx4yFAWFfi6R1OzKh5RzTVU4M6TxBcTZjkByW5_RZ1tomR" alt="Vicky Bhai providing a personalized hair styling session" class="w-full h-full object-cover object-top" data-stitch-original-src="d921842792f6a046===../../uploads/image-fd43fb.png">
+        </div>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Unhurried, one-on-one grooming and hair architecture in Bhusawal—built on personal attention, honest advice, and transparent pricing.
+        </p>
+
+        <div class="flex flex-col border-b border-outline-variant">
+          <div class="py-gutter-md border-t border-outline-variant">
+            <span class="font-body text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">01 • Master Stylist</span>
+            <h3 class="font-headline text-title-lg text-on-surface mt-0.5" data-design-text-token="title-lg">Personal Consultations with Vicky Bhai</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">
+              Every cut begins with face-shape mapping and tailored scissor-and-clipper precision.
+            </p>
+          </div>
+          <div class="py-gutter-md border-t border-outline-variant">
+            <span class="font-body text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">02 • Scheduling</span>
+            <h3 class="font-headline text-title-lg text-on-surface mt-0.5" data-design-text-token="title-lg">Zero-Wait WhatsApp Slot Booking</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">
+              Reserve your preferred time ahead on WhatsApp so you walk straight into the chair.
+            </p>
+          </div>
+          <div class="py-gutter-md border-t border-outline-variant">
+            <span class="font-body text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">03 • Hospitality</span>
+            <h3 class="font-headline text-title-lg text-on-surface mt-0.5" data-design-text-token="title-lg">Friendly Vibe &amp; UPI / NFC Checkout</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">
+              Welcoming unisex studio atmosphere, reasonable prices, and effortless digital payments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thumb-Swipeable 1-by-1 Lookbook -->
+    <section id="gallery" class="py-section-sm border-b border-outline-variant">
+      <div class="px-gutter-md mb-gutter-md flex items-end justify-between gap-gutter-sm">
+        <div>
+          <p class="font-body text-label-sm uppercase text-on-surface-variant mb-1" data-design-text-token="label-sm">Lookbook</p>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="display-lg">
+            Client Transformations
+          </h2>
+        </div>
+        <span id="lookbook-counter" class="font-body text-mono-md text-on-surface tabular-nums shrink-0 border border-outline-variant rounded-full px-3 py-1 bg-surface-container-low" data-design-text-token="mono-md">01 / 06</span>
+      </div>
+
+      <div class="px-gutter-md">
+        <div id="lookbook-stage" class="relative overflow-hidden rounded-md border border-outline-variant bg-surface-container-low select-none">
+          <div class="relative flex items-center justify-center min-h-[340px] px-11 py-gutter-md">
+            <img id="lookbook-active-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA8Yv0PpHKNdaPvXdtwKKD-ghWhoOS9hEUek8zQZU1W5JoSIxkBdchQ8Q7DcvmdbZ_oN5QuVa1vzDYaQI7snPjBk5oEqjX7BKF4vtRLvvEJmKtapjNPFLBtmPC8VI1aysYMsRK8PTwbEZevD3DuSrexvBViDGsjlBfVraMhp_D82oXjeGIVpteh7OkYKlU0UwTTmv53mU8TdQ0nu5GeTmyT9FGCmj9v0ZVtyI5rimzVOx1L33vRzXw5Kk0w" alt="Medium-length layered scissor cut with natural volume" class="max-h-[340px] w-auto max-w-full object-contain rounded-sm cursor-zoom-in" data-stitch-original-src="0a06a9b1b175847a===../../uploads/image-c98058.png">
+
+            <button id="lookbook-prev" type="button" aria-label="Previous transformation" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-surface/95 border border-outline text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            </button>
+
+            <button id="lookbook-next" type="button" aria-label="Next transformation" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-surface/95 border border-outline text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button id="lookbook-expand" type="button" aria-label="Open full-screen view" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/95 border border-outline-variant text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
+            </button>
+          </div>
+
+          <div class="px-gutter-md py-3 border-t border-outline-variant bg-surface flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <h3 id="lookbook-active-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Textured Flow &amp; Layering</h3>
+              <p id="lookbook-active-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Medium-length layered scissor cut with natural volume</p>
+            </div>
+            <span id="lookbook-active-tag" class="font-body text-label-sm uppercase text-on-surface-variant border border-outline-variant rounded-full px-2.5 py-1 shrink-0 bg-surface-container-low" data-design-text-token="label-sm">Men</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Thumbnail Rail -->
+      <div id="lookbook-thumbs" class="mt-gutter-md flex items-center gap-gutter-xs overflow-x-auto no-scrollbar px-gutter-md">
+        <button type="button" data-index="0" aria-label="View Textured Flow &amp; Layering" class="lookbook-thumb shrink-0 w-20 aspect-[4/3] overflow-hidden rounded-sm border-2 border-secondary bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8Yv0PpHKNdaPvXdtwKKD-ghWhoOS9hEUek8zQZU1W5JoSIxkBdchQ8Q7DcvmdbZ_oN5QuVa1vzDYaQI7snPjBk5oEqjX7BKF4vtRLvvEJmKtapjNPFLBtmPC8VI1aysYMsRK8PTwbEZevD3DuSrexvBViDGsjlBfVraMhp_D82oXjeGIVpteh7OkYKlU0UwTTmv53mU8TdQ0nu5GeTmyT9FGCmj9v0ZVtyI5rimzVOx1L33vRzXw5Kk0w" alt="Textured Flow &amp; Layering thumbnail" class="w-full h-full object-cover object-top" data-stitch-original-src="0a06a9b1b175847a===../../uploads/image-c98058.png">
+        </button>
+        <button type="button" data-index="1" aria-label="View Curl Definition &amp; Taper" class="lookbook-thumb shrink-0 w-20 aspect-[4/3] overflow-hidden rounded-sm border border-outline-variant bg-surface-container-low opacity-70">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaMi-TnHdNW1LQw55rN41CVatFJqIScXIddSJw54BK5d9u_l_cgJaast0z5fmtTgugpLq0G12RPdxCFeBmMxqk1XrXC-stky1GIw5KsbXEV4Y-oPxbiHnKg5dg_ilHKl52bW37F5knm2Dwc0SBInKpE25EMuBaxehPy0totPf2E3JRY-O3oMl9OzMjOvedMsevmFO5G_AtKFsGazJCWDjJhje6vDCIA6D-u59BvidnmK2OUYF5FPGryaeK" alt="Curl Definition &amp; Taper thumbnail" class="w-full h-full object-cover object-top" data-stitch-original-src="c241fbd942f2c72b===../../uploads/image-5041bd.png">
+        </button>
+        <button type="button" data-index="2" aria-label="View Precision Foil Balayage" class="lookbook-thumb shrink-0 w-20 aspect-[4/3] overflow-hidden rounded-sm border border-outline-variant bg-surface-container-low opacity-70">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQ72VzdxQ_APVxurYO-IOfD_cO4ziG3LhJFyxe1sQoO4bZOHLYlEpYRej3RThKE36m3aYKyD_s9r8s9pg_qjYABFYQ7C7cQvZ2TG-ipZ1zmgB6dfgFMr-IeemI9_2-sledF3Fqr7gL7E7KRIWaQQ3Ucpad-EEDryrMk-Bujiy3BzOT6Cjt-X-r-zdrJjpbcP-bi8W7nutJJKcs_m76B1Z7ffMybbF7x6fBviY7IqUhuPG41HmIRBaMMbR2" alt="Precision Foil Balayage thumbnail" class="w-full h-full object-cover" data-stitch-original-src="648eee5b03867026===../../uploads/image-b6025f.png">
+        </button>
+        <button type="button" data-index="3" aria-label="View Sharp Skin Fade" class="lookbook-thumb shrink-0 w-20 aspect-[4/3] overflow-hidden rounded-sm border border-outline-variant bg-surface-container-low opacity-70">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQT2Tf5jZ2UHGL40ERNUkWwnRquSlzndJshufKGXMzXHlSW-hoVhr0d81Scp2PNIBi31xB348JGtimipqK3SlbOeo6fd4XCxc8rkXz1VikStuUnENNAnOykymqL-YO6WsIQXXbBS-46OOaYL9vKVMLDc-KRTpuPNF3TADMTZWR94roQrAfFJqMYPKMZ2YlNRuzh1ySQN1GKBuKLsCF8XWNu9S2JM4DIBuEElO97N745DwQRvTKDfGapiHA" alt="Sharp Skin Fade thumbnail" class="w-full h-full object-cover object-top" data-stitch-original-src="ce12192d99764840===../../uploads/image-f136fe.png">
+        </button>
+        <button type="button" data-index="4" aria-label="View Fade &amp; Beard Craft" class="lookbook-thumb shrink-0 w-20 aspect-[4/3] overflow-hidden rounded-sm border border-outline-variant bg-surface-container-low opacity-70">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAQdsL6-A3AqppN_HxurLndDXmQM7OSSw_VTc_YVKgkruH7aIYSTSA_qR3f69bvdgz1A6wEOYrH3hSEYWqn5iImiNtCzC5hSfrbU80HdlCjiOcvKYI7gJ-FaN27Z3HneNWNhCj5lPQqp4HWNqDnlAj0dRkgmkErsCaQ3jmh-3fH9WKei3lmfAIfnWnwRk_xquKH9A254Q5YQgtcjIkWfmzYunLGFadHW8rY1pOx2KYgNaOjEObO5aptHk" alt="Fade &amp; Beard Craft thumbnail" class="w-full h-full object-cover object-top" data-stitch-original-src="e0f7bad93fd4211b===../../uploads/image-0b464c.png">
+        </button>
+        <button type="button" data-index="5" aria-label="View Studio Craft by Vicky" class="lookbook-thumb shrink-0 w-20 aspect-[4/3] overflow-hidden rounded-sm border border-outline-variant bg-surface-container-low opacity-70">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYp3CFPPT6P1ZmTZhSedviyA80XR0sqGLje378pwDI6GJhU34SCUVntvm-Z-sOUNjMA5X791fPD51p0hcG-0irvtVFM7V5VKExWN2pfHHWnPFLTD4ke7lcEUN3b0IyrzBwDwd8G8aoUOSkPMLFUgXtqNywks9jNOUINl5qILbce6cDa6hm_QxgybvaJT6pHb_CRHDhNUjonxA1HmSaigNb2ChK2Ql4j4DzGZXTh2lo-D4UNQwAy9ImODc" alt="Studio Craft by Vicky thumbnail" class="w-full h-full object-cover object-top" data-stitch-original-src="bc866bae66f0dafe===../../uploads/image-32783c.png">
+        </button>
+      </div>
+    </section>
+
+    <!-- Full-Screen Pop-Out Lightbox Modal -->
+    <div id="lookbook-lightbox" class="fixed inset-0 z-50 hidden bg-dark-footer/95 backdrop-blur-sm flex-col justify-between p-gutter-md" role="dialog" aria-modal="true" aria-label="Full Image Lookbook Viewer">
+      <div class="flex items-center justify-between text-on-dark-footer">
+        <span id="lightbox-counter" class="font-body text-mono-md tabular-nums text-on-dark-footer-muted" data-design-text-token="mono-md">01 / 06</span>
+        <button id="lightbox-close" type="button" aria-label="Close full image view" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-on-dark-footer-muted/30 text-on-dark-footer">
+          <span class="font-body text-label-sm uppercase" data-design-text-token="label-sm">Close</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="relative flex-1 flex items-center justify-center my-gutter-sm overflow-hidden">
+        <img id="lightbox-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA8Yv0PpHKNdaPvXdtwKKD-ghWhoOS9hEUek8zQZU1W5JoSIxkBdchQ8Q7DcvmdbZ_oN5QuVa1vzDYaQI7snPjBk5oEqjX7BKF4vtRLvvEJmKtapjNPFLBtmPC8VI1aysYMsRK8PTwbEZevD3DuSrexvBViDGsjlBfVraMhp_D82oXjeGIVpteh7OkYKlU0UwTTmv53mU8TdQ0nu5GeTmyT9FGCmj9v0ZVtyI5rimzVOx1L33vRzXw5Kk0w" alt="Medium-length layered scissor cut with natural volume" class="max-h-full max-w-full object-contain rounded-sm" data-stitch-original-src="0a06a9b1b175847a===../../uploads/image-c98058.png">
+        <button id="lightbox-prev" type="button" aria-label="Previous image" class="absolute left-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-footer/80 border border-on-dark-footer-muted/40 text-on-dark-footer flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        </button>
+        <button id="lightbox-next" type="button" aria-label="Next image" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-footer/80 border border-on-dark-footer-muted/40 text-on-dark-footer flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <div class="text-center text-on-dark-footer">
+        <h3 id="lightbox-title" class="font-headline text-title-lg text-on-dark-footer" data-design-text-token="title-lg">Textured Flow &amp; Layering</h3>
+        <p id="lightbox-desc" class="font-body text-body-md text-on-dark-footer-muted" data-design-text-token="body-md">Medium-length layered scissor cut with natural volume</p>
+      </div>
+    </div>
+
+    <!-- Mobile Booking Form -->
+    <section id="book" class="py-section-sm bg-surface-container-low px-gutter-md">
+      <div class="mb-gutter-md">
+        <p class="font-body text-label-sm uppercase text-on-surface-variant mb-1" data-design-text-token="label-sm">Zero-Wait Scheduling</p>
+        <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="display-lg">
+          Request a booking
+        </h2>
+        <p class="font-body text-body-md text-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">
+          Send your service details and preferred date. Submitting opens WhatsApp—Vicky Bhai will confirm your chair.
+        </p>
+      </div>
+
+      <form id="whatsapp-booking-form" class="flex flex-col gap-gutter-md bg-surface border border-outline-variant rounded-md p-gutter-md">
+        <!-- 2x2 Service Type Grid -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="text-on-surface text-label-sm uppercase">Service type *</span>
+          <input type="hidden" id="booking-service" value="Haircuts &amp; Styling">
+          <div class="grid grid-cols-2 gap-gutter-xs" role="radiogroup" aria-label="Service type">
+            <button type="button" data-service="Haircuts &amp; Styling" aria-checked="true" role="radio" class="booking-service-btn flex items-center gap-2 px-3 py-2.5 rounded-DEFAULT border-2 border-secondary bg-surface-container-low text-on-surface text-left">
+              <span class="material-symbols-outlined text-title-md text-on-surface shrink-0" aria-hidden="true">content_cut</span>
+              <span class="font-body text-body-md font-medium" data-design-text-token="body-md">Haircuts</span>
+            </button>
+            <button type="button" data-service="Color &amp; Balayage" aria-checked="false" role="radio" class="booking-service-btn flex items-center gap-2 px-3 py-2.5 rounded-DEFAULT border border-outline-variant bg-surface text-on-surface-variant text-left">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">palette</span>
+              <span class="font-body text-body-md font-medium" data-design-text-token="body-md">Color</span>
+            </button>
+            <button type="button" data-service="Grooming &amp; Beard" aria-checked="false" role="radio" class="booking-service-btn flex items-center gap-2 px-3 py-2.5 rounded-DEFAULT border border-outline-variant bg-surface text-on-surface-variant text-left">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">face</span>
+              <span class="font-body text-body-md font-medium" data-design-text-token="body-md">Grooming</span>
+            </button>
+            <button type="button" data-service="Scalp &amp; Skin Rituals" aria-checked="false" role="radio" class="booking-service-btn flex items-center gap-2 px-3 py-2.5 rounded-DEFAULT border border-outline-variant bg-surface text-on-surface-variant text-left">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">spa</span>
+              <span class="font-body text-body-md font-medium" data-design-text-token="body-md">Rituals</span>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="text-on-surface text-label-sm uppercase">Time slot (optional)</span>
+          <select id="booking-slot" class="w-full rounded-DEFAULT bg-surface-container-low border border-outline-variant text-on-surface px-3 py-3 text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+            <option value="Flexible / Any available slot">Flexible / Any available slot</option>
+            <option value="Morning (9:30 AM – 1:00 PM)">Morning (9:30 AM – 1:00 PM)</option>
+            <option value="Afternoon (1:00 PM – 5:00 PM)">Afternoon (1:00 PM – 5:00 PM)</option>
+            <option value="Evening (5:00 PM – 10:00 PM)">Evening (5:00 PM – 10:00 PM)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="text-on-surface text-label-sm uppercase">Style or service details (optional)</span>
+          <input id="booking-details" type="text" placeholder="e.g., skin fade, beard sculpt, keratin" class="w-full rounded-DEFAULT bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant px-3 py-3 text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="text-on-surface text-label-sm uppercase">Preferred date *</span>
+          <div class="relative">
+            <input id="booking-date" type="text" required inputmode="numeric" pattern="\d{2}/\d{2}/\d{4}" placeholder="dd/mm/yyyy" class="w-full rounded-DEFAULT bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant px-3 py-3 pr-10 text-body-md tabular-nums focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">calendar_today</span>
+          </div>
+        </label>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="text-on-surface text-label-sm uppercase">Full Name *</span>
+          <input id="booking-name" type="text" required placeholder="e.g. Aarav Sharma" class="w-full rounded-DEFAULT bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant px-3 py-3 text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="text-on-surface text-label-sm uppercase">WhatsApp Number *</span>
+          <input id="booking-whatsapp" type="tel" required placeholder="+91 98765 43210" class="w-full rounded-DEFAULT bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant px-3 py-3 text-body-md tabular-nums focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="text-on-surface text-label-sm uppercase">Additional message for the salon</span>
+          <textarea id="booking-message" rows="3" placeholder="Share any helpful details about your haircut, hair type, or preferred timing." class="w-full rounded-DEFAULT bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant px-3 py-3 text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none resize-y"></textarea>
+        </label>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-gutter-lg py-3.5 rounded-full bg-primary text-on-primary font-body font-medium">
+          <span class="text-label-lg" data-design-text-token="label-lg">Send booking request</span>
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Dark Charcoal Mobile Footer (padded above fixed bottom dock) -->
+  <footer class="bg-dark-footer text-on-dark-footer pt-section-sm pb-24 px-gutter-md">
+    <div class="flex flex-col gap-gutter-lg pb-gutter-lg border-b border-on-dark-footer-muted/20">
+      <div>
+        <h2 class="font-headline text-headline-lg-mobile text-on-dark-footer leading-none" data-design-text-token="display-lg">
+          Vicky&#39;s Professional Salon
+        </h2>
+        <p class="font-body text-body-md text-on-dark-footer-muted mt-2" data-design-text-token="body-md">
+          Upscale unisex hair and grooming atelier in Bhusawal. Friendly vibe, reasonable prices, and UPI / NFC accepted.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-md">
+        <div>
+          <p class="font-body text-label-sm uppercase text-primary mb-1" data-design-text-token="label-sm">Location</p>
+          <p class="font-body text-body-md text-on-dark-footer-muted" data-design-text-token="body-md">
+            New Satara, Juna Satara, Bhusawal, Maharashtra 425201
+          </p>
+        </div>
+        <div>
+          <p class="font-body text-label-sm uppercase text-primary mb-1" data-design-text-token="label-sm">Studio Hours</p>
+          <p class="font-body text-body-md text-on-dark-footer-muted tabular-nums" data-design-text-token="body-md">
+            Tue–Sun: 9:30 AM – 10:00 PM • Monday Closed
+          </p>
+        </div>
+        <div>
+          <p class="font-body text-label-sm uppercase text-primary mb-1" data-design-text-token="label-sm">Connect</p>
+          <div class="flex flex-col gap-1.5">
+            <a href="tel:+919595430088" class="font-body text-body-md text-on-dark-footer tabular-nums" data-design-text-token="body-md">+91 95954 30088</a>
+            <a href="https://maps.google.com/?q=Vicky&#39;s+Professional+New+Satara+Juna+Satara+Bhusawal" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-on-dark-footer-muted" data-design-text-token="body-md">Google Maps Directions →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-gutter-md flex items-center justify-between text-on-dark-footer-muted">
+      <p class="font-body text-body-md" data-design-text-token="body-md">© 2026 Vicky&#39;s Salon</p>
+      <p class="font-body text-body-md" data-design-text-token="body-md">Bhusawal, MH</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Mobile Action Dock -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-outline-variant px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+    <a href="tel:+919595430088" aria-label="Call Vicky&#39;s Salon" class="w-11 h-11 shrink-0 rounded-full border border-outline bg-surface-container-low text-on-surface flex items-center justify-center">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+    </a>
+    <a href="#services" aria-label="Jump to service menu" class="w-11 h-11 shrink-0 rounded-full border border-outline bg-surface-container-low text-on-surface flex items-center justify-center">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">spa</span>
+    </a>
+    <a href="#book" class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-3 rounded-full bg-secondary text-on-secondary border border-primary/40">
+      <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+        <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-primary"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+      </span>
+      <span class="font-body text-label-lg" data-design-text-token="label-lg">Book Slot on WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script data-stitch-original-script="0a06a9b1b175847a===../../uploads/image-c98058.png|||c241fbd942f2c72b===../../uploads/image-5041bd.png|||648eee5b03867026===../../uploads/image-b6025f.png|||ce12192d99764840===../../uploads/image-f136fe.png|||e0f7bad93fd4211b===../../uploads/image-0b464c.png|||bc866bae66f0dafe===../../uploads/image-32783c.png">
+    (function () {
+      // Mobile Drawer Toggle
+      var menuBtn = document.getElementById('mobile-menu-toggle');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+      var drawer = document.getElementById('mobile-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          if (menuIcon) menuIcon.textContent = isOpen ? 'menu' : 'close';
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIcon) menuIcon.textContent = 'menu';
+          });
+        });
+      }
+
+      // Service Menu Category Tabs
+      var tabs = document.querySelectorAll('.service-tab');
+      var panels = document.querySelectorAll('.service-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            var isTarget = t === tab;
+            t.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+            if (isTarget) {
+              t.classList.remove('bg-surface', 'border', 'border-outline-variant', 'text-on-surface-variant');
+              t.classList.add('bg-secondary', 'text-on-secondary');
+            } else {
+              t.classList.remove('bg-secondary', 'text-on-secondary');
+              t.classList.add('bg-surface', 'border', 'border-outline-variant', 'text-on-surface-variant');
+            }
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('hidden', p.id !== 'tab-' + target);
+          });
+        });
+      });
+
+      // Service Type Selector, dd/mm/yyyy Formatting & WhatsApp Booking Request
+      var serviceBtns = document.querySelectorAll('.booking-service-btn');
+      var serviceInput = document.getElementById('booking-service');
+      serviceBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-service');
+          if (serviceInput) serviceInput.value = selected;
+          serviceBtns.forEach(function (b) {
+            var isSelected = b === btn;
+            b.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              b.classList.remove('border', 'border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+              b.classList.add('border-2', 'border-secondary', 'bg-surface-container-low', 'text-on-surface');
+            } else {
+              b.classList.remove('border-2', 'border-secondary', 'bg-surface-container-low', 'text-on-surface');
+              b.classList.add('border', 'border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+            }
+          });
+        });
+      });
+
+      var dateInput = document.getElementById('booking-date');
+      if (dateInput) {
+        dateInput.addEventListener('input', function (e) {
+          var digits = e.target.value.replace(/\D/g, '').slice(0, 8);
+          var formatted = digits;
+          if (digits.length > 4) {
+            formatted = digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
+          } else if (digits.length > 2) {
+            formatted = digits.slice(0, 2) + '/' + digits.slice(2);
+          }
+          e.target.value = formatted;
+        });
+      }
+
+      var bookingForm = document.getElementById('whatsapp-booking-form');
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var service = (document.getElementById('booking-service').value || '').trim();
+          var slot = document.getElementById('booking-slot').value;
+          var details = (document.getElementById('booking-details').value || '').trim();
+          var date = (document.getElementById('booking-date').value || '').trim();
+          var name = (document.getElementById('booking-name').value || '').trim();
+          var whatsapp = (document.getElementById('booking-whatsapp').value || '').trim();
+          var notes = (document.getElementById('booking-message').value || '').trim();
+
+          var lines = [
+            "Hi Vicky Bhai! I'd like to request a booking at Vicky's Professional Salon.",
+            "Service Type: " + service,
+            "Time Slot: " + slot
+          ];
+          if (details) lines.push("Style Details: " + details);
+          lines.push("Preferred Date: " + date);
+          lines.push("Full Name: " + name);
+          lines.push("WhatsApp Number: " + whatsapp);
+          if (notes) lines.push("Message: " + notes);
+
+          window.open("https://wa.me/919595430088?text=" + encodeURIComponent(lines.join("\n")), '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      // Lookbook 1-by-1 Swiping Showcase & Lightbox
+      var lookbookItems = [
+        { src: "https://lh3.googleusercontent.com/aida/ALJJyrA8Yv0PpHKNdaPvXdtwKKD-ghWhoOS9hEUek8zQZU1W5JoSIxkBdchQ8Q7DcvmdbZ_oN5QuVa1vzDYaQI7snPjBk5oEqjX7BKF4vtRLvvEJmKtapjNPFLBtmPC8VI1aysYMsRK8PTwbEZevD3DuSrexvBViDGsjlBfVraMhp_D82oXjeGIVpteh7OkYKlU0UwTTmv53mU8TdQ0nu5GeTmyT9FGCmj9v0ZVtyI5rimzVOx1L33vRzXw5Kk0w", title: "Textured Flow & Layering", desc: "Medium-length layered scissor cut with natural volume", tag: "Men" },
+        { src: "https://lh3.googleusercontent.com/aida/ALJJyrDaMi-TnHdNW1LQw55rN41CVatFJqIScXIddSJw54BK5d9u_l_cgJaast0z5fmtTgugpLq0G12RPdxCFeBmMxqk1XrXC-stky1GIw5KsbXEV4Y-oPxbiHnKg5dg_ilHKl52bW37F5knm2Dwc0SBInKpE25EMuBaxehPy0totPf2E3JRY-O3oMl9OzMjOvedMsevmFO5G_AtKFsGazJCWDjJhje6vDCIA6D-u59BvidnmK2OUYF5FPGryaeK", title: "Curl Definition & Taper", desc: "Sculpted natural curls with clean side taper", tag: "Men" },
+        { src: "https://lh3.googleusercontent.com/aida/ALJJyrDQ72VzdxQ_APVxurYO-IOfD_cO4ziG3LhJFyxe1sQoO4bZOHLYlEpYRej3RThKE36m3aYKyD_s9r8s9pg_qjYABFYQ7C7cQvZ2TG-ipZ1zmgB6dfgFMr-IeemI9_2-sledF3Fqr7gL7E7KRIWaQQ3Ucpad-EEDryrMk-Bujiy3BzOT6Cjt-X-r-zdrJjpbcP-bi8W7nutJJKcs_m76B1Z7ffMybbF7x6fBviY7IqUhuPG41HmIRBaMMbR2", title: "Precision Foil Balayage", desc: "Hand-painted dimensional highlights & gloss", tag: "Color" },
+        { src: "https://lh3.googleusercontent.com/aida/ALJJyrAQT2Tf5jZ2UHGL40ERNUkWwnRquSlzndJshufKGXMzXHlSW-hoVhr0d81Scp2PNIBi31xB348JGtimipqK3SlbOeo6fd4XCxc8rkXz1VikStuUnENNAnOykymqL-YO6WsIQXXbBS-46OOaYL9vKVMLDc-KRTpuPNF3TADMTZWR94roQrAfFJqMYPKMZ2YlNRuzh1ySQN1GKBuKLsCF8XWNu9S2JM4DIBuEElO97N745DwQRvTKDfGapiHA", title: "Sharp Skin Fade", desc: "Seamless zero-fade transition with textured top", tag: "Men" },
+        { src: "https://lh3.googleusercontent.com/aida/ALJJyrBAQdsL6-A3AqppN_HxurLndDXmQM7OSSw_VTc_YVKgkruH7aIYSTSA_qR3f69bvdgz1A6wEOYrH3hSEYWqn5iImiNtCzC5hSfrbU80HdlCjiOcvKYI7gJ-FaN27Z3HneNWNhCj5lPQqp4HWNqDnlAj0dRkgmkErsCaQ3jmh-3fH9WKei3lmfAIfnWnwRk_xquKH9A254Q5YQgtcjIkWfmzYunLGFadHW8rY1pOx2KYgNaOjEObO5aptHk", title: "Fade & Beard Craft", desc: "Precision fade and sculpted beard with Vicky Bhai", tag: "Grooming" },
+        { src: "https://lh3.googleusercontent.com/aida/ALJJyrCYp3CFPPT6P1ZmTZhSedviyA80XR0sqGLje378pwDI6GJhU34SCUVntvm-Z-sOUNjMA5X791fPD51p0hcG-0irvtVFM7V5VKExWN2pfHHWnPFLTD4ke7lcEUN3b0IyrzBwDwd8G8aoUOSkPMLFUgXtqNywks9jNOUINl5qILbce6cDa6hm_QxgybvaJT6pHb_CRHDhNUjonxA1HmSaigNb2ChK2Ql4j4DzGZXTh2lo-D4UNQwAy9ImODc", title: "Studio Craft by Vicky", desc: "Vicky Bhai with a satisfied grooming client", tag: "Bhusawal" }
+      ];
+      var currentIdx = 0;
+
+      var activeImg = document.getElementById('lookbook-active-img');
+      var activeTitle = document.getElementById('lookbook-active-title');
+      var activeDesc = document.getElementById('lookbook-active-desc');
+      var activeTag = document.getElementById('lookbook-active-tag');
+      var counterEl = document.getElementById('lookbook-counter');
+      var thumbs = document.querySelectorAll('.lookbook-thumb');
+
+      var lightbox = document.getElementById('lookbook-lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var lightboxDesc = document.getElementById('lightbox-desc');
+      var lightboxCounter = document.getElementById('lightbox-counter');
+
+      function renderLookbook(index) {
+        currentIdx = (index + lookbookItems.length) % lookbookItems.length;
+        var item = lookbookItems[currentIdx];
+        var label = '0' + (currentIdx + 1) + ' / 0' + lookbookItems.length;
+
+        if (activeImg) {
+          activeImg.src = item.src;
+          activeImg.alt = item.desc;
+        }
+        if (activeTitle) activeTitle.textContent = item.title;
+        if (activeDesc) activeDesc.textContent = item.desc;
+        if (activeTag) activeTag.textContent = item.tag;
+        if (counterEl) counterEl.textContent = label;
+
+        if (lightboxImg) {
+          lightboxImg.src = item.src;
+          lightboxImg.alt = item.desc;
+        }
+        if (lightboxTitle) lightboxTitle.textContent = item.title;
+        if (lightboxDesc) lightboxDesc.textContent = item.desc;
+        if (lightboxCounter) lightboxCounter.textContent = label;
+
+        thumbs.forEach(function (thumb, i) {
+          if (i === currentIdx) {
+            thumb.classList.remove('border', 'border-outline-variant', 'opacity-70');
+            thumb.classList.add('border-2', 'border-secondary', 'opacity-100');
+          } else {
+            thumb.classList.remove('border-2', 'border-secondary', 'opacity-100');
+            thumb.classList.add('border', 'border-outline-variant', 'opacity-70');
+          }
+        });
+      }
+
+      var prevBtn = document.getElementById('lookbook-prev');
+      var nextBtn = document.getElementById('lookbook-next');
+      if (prevBtn) prevBtn.addEventListener('click', function () { renderLookbook(currentIdx - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { renderLookbook(currentIdx + 1); });
+
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          var idx = parseInt(thumb.getAttribute('data-index'), 10);
+          if (!isNaN(idx)) renderLookbook(idx);
+        });
+      });
+
+      function openLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      var expandBtn = document.getElementById('lookbook-expand');
+      var lbClose = document.getElementById('lightbox-close');
+      var lbPrev = document.getElementById('lightbox-prev');
+      var lbNext = document.getElementById('lightbox-next');
+
+      if (activeImg) activeImg.addEventListener('click', openLightbox);
+      if (expandBtn) expandBtn.addEventListener('click', openLightbox);
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', function () { renderLookbook(currentIdx - 1); });
+      if (lbNext) lbNext.addEventListener('click', function () { renderLookbook(currentIdx + 1); });
+
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      function attachSwipe(el) {
+        if (!el) return;
+        var startX = 0;
+        el.addEventListener('touchstart', function (e) {
+          startX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        el.addEventListener('touchend', function (e) {
+          var diff = e.changedTouches[0].screenX - startX;
+          if (Math.abs(diff) > 40) {
+            renderLookbook(diff < 0 ? currentIdx + 1 : currentIdx - 1);
+          }
+        }, { passive: true });
+      }
+      attachSwipe(document.getElementById('lookbook-stage'));
+      attachSwipe(lightbox);
+
+      document.addEventListener('keydown', function (e) {
+        if (lightbox && !lightbox.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') renderLookbook(currentIdx - 1);
+          if (e.key === 'ArrowRight') renderLookbook(currentIdx + 1);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
